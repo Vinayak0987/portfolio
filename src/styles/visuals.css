@@ -1,0 +1,98 @@
+/* =============================================
+   PORTFOLIO VISUAL ELEMENTS
+   (SVG-based visual content for work items)
+============================================= */
+
+/* Work item inner content */
+.work-visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.work-visual-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+.work-item:hover .work-visual-icon {
+  opacity: 0.35;
+}
+
+/* Screen mockup styles — fill the work-img-wrap */
+.work-img-wrap {
+  position: relative;
+}
+
+.mockup-screen {
+  position: absolute;
+  inset: 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  z-index: 1;
+  transition: background 0.6s ease, border-color 0.6s ease;
+}
+
+.contact-img-wrap {
+  position: relative;
+  min-height: 300px;
+}
+
+[data-theme="light"] .mockup-screen {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.mockup-bar {
+  height: 28px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+[data-theme="light"] .mockup-bar {
+  background: rgba(0,0,0,0.03);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.mockup-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+.mockup-dot:nth-child(1) { background: rgba(255,90,90,0.6); }
+.mockup-dot:nth-child(2) { background: rgba(255,190,50,0.6); }
+.mockup-dot:nth-child(3) { background: rgba(50,205,120,0.6); }
+
+.mockup-lines {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mockup-line {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.07);
+}
+
+[data-theme="light"] .mockup-line {
+  background: rgba(0,0,0,0.06);
+}
+
+.mockup-line:nth-child(1) { width: 80%; }
+.mockup-line:nth-child(2) { width: 60%; }
+.mockup-line:nth-child(3) { width: 75%; }
+.mockup-line:nth-child(4) { width: 50%; }
+.mockup-line:nth-child(5) { width: 65%; }

@@ -1,0 +1,400 @@
+/* ═══════════════════════════════════
+   CONTACT SECTION — Redesigned
+   Left: Info + Quick Facts | Right: Contact Form
+═══════════════════════════════════ */
+
+/* ── Section Shell ── */
+.contact-section {
+  padding: 120px 0 100px;
+  background: var(--bg-2);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="light"] .contact-section {
+  background: var(--bg);
+}
+
+.contact-bg-decor {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 110, 247, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Inner wrapper (two-column grid) ── */
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+/* ─────────────────────────────────
+   LEFT SIDE
+───────────────────────────────── */
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Eyebrow label */
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dot-color);
+  margin-bottom: 20px;
+  transition: color var(--transition-theme);
+}
+
+.contact-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--dot-color);
+  flex-shrink: 0;
+  transition: background var(--transition-theme);
+}
+
+/* Headline */
+.contact-title {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+  transition: color var(--transition-theme);
+}
+
+/* Supporting description */
+.contact-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 36px;
+  transition: color var(--transition-theme);
+}
+
+/* ── Quick Facts Card ── */
+.contact-facts-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 28px 28px 20px;
+  box-shadow: var(--card-shadow);
+  transition: background var(--transition-theme), border-color var(--transition-theme),
+    box-shadow var(--transition-theme);
+}
+
+[data-theme="light"] .contact-facts-card {
+  background: linear-gradient(160deg, #fff 60%, #faf7f4 100%);
+}
+
+.facts-card-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  transition: color var(--transition-theme);
+}
+
+.contact-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  transition: border-color var(--transition-theme);
+}
+
+.contact-fact:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.fact-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.fact-icon-wrap {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.fact-label {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+.fact-value {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+  transition: color var(--transition-theme);
+}
+
+.fact-value--green {
+  color: #22c55e;
+}
+
+/* ─────────────────────────────────
+   RIGHT SIDE — Contact Form Card
+───────────────────────────────── */
+.contact-right {
+  position: sticky;
+  top: 88px; /* below fixed navbar */
+}
+
+@media (max-width: 960px) {
+  .contact-right {
+    position: static;
+  }
+}
+
+.contact-form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--card-shadow);
+  transition: background var(--transition-theme), border-color var(--transition-theme),
+    box-shadow var(--transition-theme);
+}
+
+[data-theme="light"] .contact-form-card {
+  background: linear-gradient(160deg, #fff 60%, #faf7f4 100%);
+}
+
+@media (max-width: 500px) {
+  .contact-form-card {
+    padding: 24px;
+  }
+}
+
+/* Form card header */
+.form-card-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition-theme);
+}
+
+.form-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+  transition: color var(--transition-theme);
+}
+
+.form-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+/* ── Form Layout ── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+/* ── Input Fields ── */
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background var(--transition-theme), color var(--transition-theme);
+  resize: none;
+  line-height: 1.6;
+}
+
+[data-theme="light"] .form-input {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  border-color: rgba(79, 110, 247, 0.5);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.1);
+}
+
+.form-textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* ── Submit Button ── */
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--bg);
+  background: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-submit:hover {
+  background: var(--dot-color);
+  border-color: var(--dot-color);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 120, 58, 0.25);
+}
+
+.form-submit:active {
+  transform: translateY(0);
+}
+
+/* Loading state */
+.form-submit.is-loading .submit-label {
+  opacity: 0;
+}
+
+.form-submit.is-loading .submit-loader {
+  display: block;
+}
+
+.submit-loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success / Error feedback */
+.form-feedback {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+
+.form-feedback.success {
+  color: #22c55e;
+}
+
+.form-feedback.error {
+  color: #ef4444;
+}
+
+/* ─────────────────────────────────
+   AOS (re-use existing system)
+───────────────────────────────── */
+.contact-left[data-aos],
+.contact-right[data-aos] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-left[data-aos].aos-in,
+.contact-right[data-aos].aos-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-right[data-aos] {
+  transition-delay: 0.1s;
+}

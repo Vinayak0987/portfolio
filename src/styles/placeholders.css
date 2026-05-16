@@ -1,0 +1,196 @@
+/* =============================================
+   PLACEHOLDER IMAGE STYLES
+   (Rich visual fallbacks when no images loaded)
+============================================= */
+
+/* Hide broken image icons */
+img { color: transparent; font-size: 0; }
+
+/* Hero Main Image: Dark workspace gradient */
+.hero-image-main {
+  background: linear-gradient(160deg, #0d1117 0%, #161b22 45%, #0a0e14 100%);
+  position: relative;
+}
+
+.hero-image-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(30,60,120,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 30% 40%, rgba(100,80,20,0.2) 0%, transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Pseudo monitor mockup inside hero */
+.hero-image-main::before {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 55%;
+  top: 15%;
+  left: 20%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  z-index: 2;
+}
+
+[data-theme="light"] .hero-image-main {
+  background: linear-gradient(160deg, #d8d3cb 0%, #c8c3bb 45%, #bdb8b0 100%);
+}
+
+[data-theme="light"] .hero-image-main::after {
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(100,130,200,0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 30% 40%, rgba(200,160,60,0.15) 0%, transparent 60%);
+}
+
+[data-theme="light"] .hero-image-main::before {
+  background: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Hero Portrait Placeholder */
+.hero-image-portrait {
+  background: linear-gradient(160deg, #1a1a1a 0%, #2a2520 60%, #1c1a18 100%);
+  position: relative;
+}
+
+.hero-image-portrait::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 10%; right: 10%;
+  height: 80%;
+  background: linear-gradient(180deg, transparent 0%, rgba(180,140,80,0.15) 100%);
+  border-radius: 50% 50% 0 0;
+  z-index: 1;
+}
+
+[data-theme="light"] .hero-image-portrait {
+  background: linear-gradient(160deg, #d5d0c8 0%, #c5c0b8 60%, #b8b4ac 100%);
+}
+
+/* Contact image placeholder */
+.contact-img-wrap {
+  background: linear-gradient(160deg, #0d1117 0%, #1a1f2e 60%, #0a0d14 100%);
+  position: relative;
+}
+
+.contact-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 60%, rgba(30,60,120,0.3) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme="light"] .contact-img-wrap {
+  background: linear-gradient(160deg, #d8d3cb 0%, #c8c3bb 60%, #bdb8b0 100%);
+}
+
+/* Work item gradient placeholders shown when no image loads */
+.work-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+.work-item:nth-child(1) .work-img-wrap::before {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.work-item:nth-child(2) .work-img-wrap::before {
+  background: linear-gradient(135deg, #0d1117 0%, #1c2432 50%, #2d1b69 100%);
+}
+.work-item:nth-child(3) .work-img-wrap::before {
+  background: linear-gradient(135deg, #1a0a00 0%, #3d1c00 50%, #6b3a00 100%);
+}
+.work-item:nth-child(4) .work-img-wrap::before {
+  background: linear-gradient(135deg, #000d1a 0%, #001f3f 50%, #003366 100%);
+}
+.work-item:nth-child(5) .work-img-wrap::before {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+}
+.work-item:nth-child(6) .work-img-wrap::before {
+  background: linear-gradient(135deg, #001a1a 0%, #003333 50%, #004d4d 100%);
+}
+
+[data-theme="light"] .work-item:nth-child(1) .work-img-wrap::before {
+  background: linear-gradient(135deg, #dde8f8 0%, #c3d8f5 50%, #a8c5f0 100%);
+}
+[data-theme="light"] .work-item:nth-child(2) .work-img-wrap::before {
+  background: linear-gradient(135deg, #e8ddf8 0%, #d4c3f5 50%, #bfa8f0 100%);
+}
+[data-theme="light"] .work-item:nth-child(3) .work-img-wrap::before {
+  background: linear-gradient(135deg, #f8edd8 0%, #f5d9a8 50%, #f0c47a 100%);
+}
+[data-theme="light"] .work-item:nth-child(4) .work-img-wrap::before {
+  background: linear-gradient(135deg, #d8f0f8 0%, #a8def5 50%, #7acbf0 100%);
+}
+[data-theme="light"] .work-item:nth-child(5) .work-img-wrap::before {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 50%, #d0d0d0 100%);
+}
+[data-theme="light"] .work-item:nth-child(6) .work-img-wrap::before {
+  background: linear-gradient(135deg, #d8f8f0 0%, #a8f5df 50%, #7af0cb 100%);
+}
+
+/* Work item labels */
+.work-img-wrap::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  z-index: 1;
+}
+
+[data-theme="light"] .work-img-wrap::after {
+  color: rgba(0,0,0,0.3);
+}
+
+/* Hero and contact placeholder backgrounds */
+.hero-image-main::before,
+.hero-image-portrait::before,
+.contact-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-image-main::before {
+  background: linear-gradient(160deg, #111 0%, #1a1a1a 40%, #0d1117 100%);
+}
+.hero-image-portrait::before {
+  background: linear-gradient(160deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+.contact-img-wrap::before {
+  background: linear-gradient(160deg, #111 0%, #1c1c1c 60%, #0a0a0a 100%);
+}
+
+[data-theme="light"] .hero-image-main::before {
+  background: linear-gradient(160deg, #e8e4dc 0%, #d5d0c8 40%, #c8c3bb 100%);
+}
+[data-theme="light"] .hero-image-portrait::before {
+  background: linear-gradient(160deg, #dddad4 0%, #ccc8c0 100%);
+}
+[data-theme="light"] .contact-img-wrap::before {
+  background: linear-gradient(160px, #e8e4dc 0%, #d5d0c8 60%, #ccc8c0 100%);
+}
+
+/* Hide broken img icons */
+img { 
+  color: transparent; 
+  font-size: 0;
+}

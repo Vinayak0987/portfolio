@@ -1,0 +1,261 @@
+/* =============================================
+   SITE FOOTER — Premium Developer Portfolio
+   Vinayak Maurya
+============================================= */
+
+/* ── Section Shell ── */
+.site-footer {
+  position: relative;
+  background: #f8f6f2;
+  color: var(--text-primary);
+  transition: background var(--transition-theme), color var(--transition-theme);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .site-footer {
+  background: #0B0B0F;
+}
+
+/* ── Top Divider ── */
+.footer-divider {
+  height: 1px;
+  background: var(--border);
+  transition: background var(--transition-theme);
+}
+
+[data-theme="dark"] .footer-divider {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+/* ── Container ── */
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 5% 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 60px 5% 40px;
+  }
+}
+
+/* ── CTA Block (Left) ── */
+.footer-cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.footer-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dot-color);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color var(--transition-theme);
+}
+
+.footer-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--dot-color);
+  flex-shrink: 0;
+  transition: background var(--transition-theme);
+}
+
+.footer-headline {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  transition: color var(--transition-theme);
+}
+
+.footer-subline {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 420px;
+  margin-bottom: 36px;
+  transition: color var(--transition-theme);
+}
+
+/* ── CTA Buttons ── */
+.footer-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 13px 26px;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.footer-btn--primary {
+  background: var(--text-primary);
+  color: var(--bg);
+  border: 1px solid var(--text-primary);
+}
+
+.footer-btn--primary:hover {
+  background: var(--dot-color);
+  border-color: var(--dot-color);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 120, 58, 0.25);
+}
+
+.footer-btn--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.footer-btn--secondary:hover {
+  border-color: var(--text-primary);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+/* ── Links Grid (Right) ── */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+/* ── Column ── */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  transition: color var(--transition-theme);
+}
+
+/* ── Links ── */
+.footer-link {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  position: relative;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--dot-color);
+  transition: width 0.25s ease;
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ── Social Links ── */
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-link svg {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.footer-social-link:hover svg {
+  opacity: 1;
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  transition: border-color var(--transition-theme);
+}
+
+.footer-bottom-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-inner .footer-copy,
+.footer-bottom-inner .footer-made {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+/* ── Scroll fade-in via existing AOS ── */
+.footer-cta-block[data-aos],
+.footer-links-grid[data-aos] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-cta-block[data-aos].aos-in,
+.footer-links-grid[data-aos].aos-in {
+  opacity: 1;
+  transform: translateY(0);
+}
